@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Measured compression of real public samples. Columns gzip-9 to zstd-19 give compressed bits per character for the concatenated stream. Best ratio is uncompressed UTF-8 bytes divided by the smallest compressed size.}
+\label{tab:compression}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Sample} & \textbf{Docs} & \textbf{MB} & \textbf{gzip-9} & \textbf{bzip2-9} & \textbf{xz-9e} & \textbf{zstd-19} & \textbf{Ratio} & \textbf{Bits/word} \\
+\midrule
+English Wikipedia (plain-text extracts) & 371 & 1.34 & 3.06 & 2.49 & 2.50 & 2.57 & 3.23x & 15.4 \\
+FineWeb web text (Common Crawl derivative) & 1{,}500 & 4.51 & 3.18 & 2.51 & 2.49 & 2.53 & 3.23x & 14.8 \\
+Open-source code (CPython 3.13 stdlib) & 536 & 10.16 & 1.83 & 1.46 & 1.32 & 1.34 & 6.08x & 12.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

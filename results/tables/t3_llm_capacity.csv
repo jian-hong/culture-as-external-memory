@@ -1,0 +1,6 @@
+Parameters,Knowledge bits (2.0/param),Capacity bits (3.6/param),2.0 bpp / genome,3.6 bpp / genome,3.6 bpp / Wikipedia,3.6 bpp / neocortex
+1B,2.0e9,3.6e9,0.33x,0.59x,0.04x,5.9e-7
+7B,1.4e10,2.5e10,2.29x,4.12x,0.31x,4.1e-6
+70B,1.4e11,2.5e11,22.9x,41.2x,3.05x,4.1e-5
+405B,8.1e11,1.5e12,132.6x,238.6x,18x,2.4e-4
+1T,2.0e12,3.6e12,327.3x,589.2x,44x,5.9e-4

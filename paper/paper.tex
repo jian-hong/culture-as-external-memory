@@ -1,0 +1,222 @@
+
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{cleveref}
+
+\graphicspath{{../figures/}}
+
+\title{Culture as External Memory: Where ``Unlimited'' Scaling Really Comes From}
+
+\author{%
+  Jian Hong (Gerald) Oo \\
+  Huawei International \\
+  \texttt{Paper 4 in the Biology vs.\ AI Series}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Paper~1 of this series argued that the haploid human genome ($6.11\times 10^9$~bits, 764~MB) is a decoder prompt rather than a checkpoint, because an explicit description of the adult neocortex is about $10^6$ times larger ($\approx 6.15\times 10^{15}$~bits, 769~TB). Papers~2 and~3 traced the missing bits to the egg's runtime and to developmental decoding. This paper asks where the rest of the scaling of human capability comes from. Boyd, Richerson and Henrich (2011) argue that no individual is smart enough to invent the tools, knowledge and institutions that even simple foraging societies depend on; those are accumulated across generations by social learning. We put that claim on one bit scale. We measured the compressibility of real public text and code: 371 random English Wikipedia articles, 1{,}500 FineWeb web documents and 536 CPython standard-library source files, compressed as concatenated streams with gzip-9, bzip2-9, xz-9e and zstd-19. The best compressors reach $2.49$~bits/character for Wikipedia, $2.49$~bits/character for web text and $1.32$~bits/character for Python code. Combined with official Wikimedia statistics (7{,}280{,}672 articles, 5.35~billion words), English Wikipedia holds about $8.26\times 10^{10}$ compressed bits, $13.5\times$ the raw genome. The Stack~v2 training set ($\approx 3$~TB of code) holds about $3.95\times 10^{12}$ compressed bits ($646\times$ the genome), and FineWeb (15~trillion tokens) about $1.66\times 10^{14}$ bits ($2.7\times 10^{4}\times$). World technological storage capacity in 2007 was $2.9\times 10^{20}$ optimally compressed bytes, $3.8\times 10^{11}$ genomes. Against these stores we place LLM parametric capacity at 2.0~bits/parameter (Allen-Zhu and Li, 2024) and 3.6~bits/parameter (Morris et al., 2025): a 7B model holds $1.4$--$2.5\times 10^{10}$ bits, and a 1T model $2.0$--$3.6\times 10^{12}$ bits, far below web-scale training corpora and the explicit neocortex estimate. We separate two notions that are easy to conflate: compressed text bits and the ``tuple knowledge'' bits used by Allen-Zhu and Li, who estimated that English Wikipedia plus textbooks contain fewer than $1.4\times 10^{10}$ bits of such knowledge. Our conclusion is that the growth of human capability over history is carried mostly outside the genome, in external cultural memory, and that LLMs follow the same pattern: their competence is distilled from cultural text and code, while their weights remain a lossy, capacity-limited summary of that external store.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A popular comparison says that evolution compressed human intelligence into a few hundred megabytes of DNA, while large language models need hundreds of gigabytes. Paper~1 of this series~\citep{oo2026genome} showed why the comparison is misleading: the haploid genome is about one million times smaller than an explicit description of the adult neocortex, so the genome cannot be a stored copy of the brain. It is better read as a short program executed by a decoder in a rich environment. Paper~3~\citep{oo2026development} tested the artificial version of that idea, indirect encodings that paint a large network from a small generator, and found that one-shot decoders still fall thousands of times short of the biological ratio. Paper~3 ended by pointing to a third tier of information, beyond the genome and the egg: the external environmental and cultural memory that writes most task-specific content into the brain after birth.
+
+This paper quantifies that third tier. The motivating claim comes from the cultural-evolution literature. \citet{boyd2011} argue that humans owe their ecological success not mainly to individual intelligence but to social learning, which lets populations accumulate tools, knowledge and institutions that no single person could invent in a lifetime. If that is right, then most of the information that makes a modern human competent is stored outside any one genome, and outside any one brain.
+
+The same question arises for language models. Scaling laws relate model size, data and compute, but a model's competence is learned from a corpus produced by people. Two recent studies estimate how many bits a trained model can hold per parameter: about 2.0 bits of factual knowledge per parameter~\citep{allenzhu2024}, and about 3.6 bits per parameter of total memorization capacity~\citep{morris2025}. These estimates let us compare model capacity with the cultural stores the models are trained on.
+
+\paragraph{Question.} How large are public cultural memory stores, in compressed bits, relative to the genome, the neocortex, and the parametric capacity of LLMs from 1B to 1T parameters?
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item We measure compression ratios and bits per character on real samples of English Wikipedia, web text (FineWeb) and open-source Python code, with four standard compressors, and release the measurement code.
+  \item We combine these rates with official or published sizes to estimate compressed-bit sizes of Wikipedia, The Stack~v2, Dolma and FineWeb, and place them next to the genome, the neocortex and the 2007 world storage estimate of \citet{hilbert2011}.
+  \item We add historical milestones (the Library of Alexandria, manuscript production, and printing) as explicitly labelled scenario estimates based on published counts.
+  \item We compare LLM parametric capacity at 2.0 and 3.6 bits per parameter across 1B, 7B, 70B, 405B and 1T parameters with these stores, and separate compressed text bits from tuple-knowledge bits.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth,trim=30 340 30 26,clip]{social/architecture_diagram.pdf}
+  \caption{Culture as external memory. A small genome builds a social learner. Writing, libraries, code and digital corpora store knowledge outside the genome and transmit it across generations. Brains and LLMs are readers and distillers of that external memory: the adult neocortex is written largely by experience, and LLM weights are trained on cultural text and code.}
+  \label{fig:arch}
+\end{figure}
+
+\section{Background}
+\label{sec:background}
+
+\subsection{The cultural niche}
+\citet{boyd2011} note that in the last 60{,}000 years humans spread into a wider range of habitats than any other terrestrial species, and that this is often credited to large brains. They argue instead that ``none of us is nearly smart enough to acquire all of the information necessary to survive in any single habitat.'' In foraging societies, people rely on tools and local knowledge whose adaptive logic they often do not understand, and these are accumulated gradually across generations. Earlier work formalised how culture accumulates and when it is lost: \citet{henrich2004} modelled the loss of complex skills when a population of social learners shrinks, \citet{mcelreath2003} reviewed the evolution of cultural evolution itself, and \citet{powell2009} linked the appearance of complex cultural behaviour to population density. The common thread is that culture is an inheritance system with its own store, separate from genes.
+
+\subsection{External memory in the historical record}
+Writing is the clearest physical form of external memory. \citet{nissen2016} describes how growing urban administrations in southern Mesopotamia developed proto-cuneiform, a system of close to 600 signs used mainly for economic administration, as part of a longer history of seals and counters used for information storage. Later libraries concentrated written memory: ancient estimates of the Library of Alexandria range from more than 200{,}000 to 700{,}000 rolls~\citep{britannicaalex}. \citet{buringh2009} estimated manuscript and printed-book production in Western Europe from the sixth to the eighteenth century: from somewhat more than 12{,}000 manuscripts per century in 500--700, to about 5.0 million manuscripts produced in the fifteenth century, 12.6 million printed books in 1454--1500, and more than one billion printed books in the eighteenth century. In the digital era, \citet{hilbert2011} inventoried 60 analogue and digital technologies and estimated that in 2007 humankind could store $2.9\times 10^{20}$ optimally compressed bytes, with 94\% of technological memory in digital form; stored information grew 23\% per year from 1986 to 2007. Earlier attempts to measure information flows include \citet{desolaPool1983}.
+
+\subsection{Biological references from Paper 1}
+We reuse Paper~1's inputs for continuity. The T2T-CHM13 haploid genome is about $3.055\times 10^9$ base pairs~\citep{nurk2022}, or $6.11\times 10^9$ bits at 2 bits per base (764~MB, decimal units). About 8.2\% of the genome is under detectable constraint~\citep{rands2014}, giving $5.01\times 10^8$ bits. The explicit neocortex estimate combines about $1.5\times 10^{14}$ synapses~\citep{pakkenberg2003} with wiring and strength bits, including up to 4.7 bits per synapse of strength precision~\citep{bartol2015}, for a total of $6.15\times 10^{15}$ bits (769~TB).
+
+\subsection{Knowledge capacity of language models}
+\citet{allenzhu2024} trained models on controlled factual datasets and found that language models store about 2 bits of knowledge per parameter after sufficient training, even when quantized to int8. They note that a 7B model can store 14B bits, and estimate that English Wikipedia (4.5 billion words as of February 2024) plus English textbooks (fewer than 16 billion words) contain fewer than 14 billion bits of knowledge. \citet{morris2025} separated unintended memorization from generalization and estimated a capacity of about 3.6 bits per parameter for GPT-style models, training models from 500K to 1.5B parameters. We use 2.0 and 3.6 bits per parameter as the lower and upper ends of a capacity range, and we do not assume that either number transfers exactly to frontier models.
+
+\section{Measuring cultural stores}
+\label{sec:methods}
+
+\subsection{Samples}
+All measurements were run on 25 December 2026 (SGT) with seed 42.
+\begin{itemize}
+  \item \textbf{English Wikipedia.} We drew random content-namespace articles through the MediaWiki API and downloaded each as plain text (full-article extracts). Of 400 sampled titles, 371 yielded more than 200 characters of text; the rest were skipped. The sample contains 1{,}329{,}677 characters (1.34~MB UTF-8) and 214{,}133 words.
+  \item \textbf{Web text.} We drew 1{,}500 documents from FineWeb~\citep{fineweb2024}, a cleaned Common Crawl derivative, using the public Hugging Face datasets-server rows API on the \texttt{sample-10BT} configuration at 15 seeded random offsets. The sample contains 4{,}476{,}980 characters and 1{,}006{,}884 GPT-2 tokens as reported by the dataset, or 4.44 characters per token.
+  \item \textbf{Open-source code.} We used the 536 Python source files of the CPython 3.13.5 standard library, excluding \texttt{site-packages}, tests and caches: 10{,}153{,}875 characters (10.2~MB).
+\end{itemize}
+Each sample was joined into one stream and compressed with gzip level 9, bzip2 level 9, xz preset 9e and zstd level 19. Bits per character is $8 \times$ compressed bytes divided by the number of characters. Raw downloads were deleted after measurement; only aggregate results are kept. General-purpose compressors are upper bounds on the true entropy rate, and neural compressors can do better~\citep{deleTang2023}, so our compressed-bit estimates are conservative upper bounds on the information in the text, not lower bounds.
+
+\subsection{From samples to corpus sizes}
+For Wikipedia we use the official article word count from the MediaWiki site-statistics API, 5{,}347{,}065{,}962 words in 7{,}280{,}672 articles on the access date~\citep{wikistats}, multiplied by the measured compressed bits per word of the Wikipedia sample (15.45). For FineWeb we multiply 15 trillion tokens~\citep{fineweb2024} by the measured compressed bits per GPT-2 token (1.108). For The Stack~v2 training set (about 3~TB, 900B+ tokens)~\citep{stackv2_2024} and Dolma (11~TB curated, three trillion tokens)~\citep{dolma2024}, we multiply the reported byte size by the measured compressed bits per UTF-8 byte of code (1.316) and web text (2.475), treating the reported TB as $10^{12}$ bytes. As a cross-check, the English Wikipedia \texttt{pages-articles} dump of 1 December 2026 is 26{,}008{,}885{,}529 bytes compressed with bzip2~\citep{wikidumps}; this file includes wiki markup, templates and redirect pages, so it is larger than the plain article text.
+
+\subsection{Historical scenario estimates}
+Historical stores do not come with byte counts, so we convert published counts with stated assumptions and label the results as scenarios. For the Library of Alexandria we take 200{,}000 to 700{,}000 rolls~\citep{britannicaalex} and assume one roll holds as many words as the average English Wikipedia article today (734 words), times 15.45 bits per word. For books we take the production counts of \citet{buringh2009} and assume 50{,}000 to 100{,}000 words per manuscript or printed book. These rows count produced copies, not unique works, so they measure the volume of copied text rather than unique information, in the same spirit as a storage-capacity inventory. They are order-of-magnitude illustrations, not measurements.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Measured compression}
+\Cref{tab:compression} and \Cref{fig:capacity}a show the measured rates. English Wikipedia plain text compresses to 3.06 bits/character with gzip-9, 2.49 with bzip2-9, 2.50 with xz-9e and 2.57 with zstd-19, a best ratio of $3.23\times$. FineWeb web text is almost identical: 3.18, 2.51, 2.49 and 2.53 bits/character, also $3.23\times$. Python code is much more redundant: 1.83, 1.46, 1.32 and 1.34 bits/character, a best ratio of $6.08\times$ with xz-9e. Compressing each document alone is weaker (xz ratios of $2.23\times$ for Wikipedia, $2.05\times$ for FineWeb and $4.24\times$ for code), because small files cannot exploit repetition across documents.
+
+To describe variation across documents we split each sample into 10 random disjoint folds and compressed each fold separately. We do not use a with-replacement bootstrap, because duplicated documents cost almost nothing to encode and would bias the rate downward. Across folds, xz bits/character had a standard deviation of 0.108 (Wikipedia), 0.108 (FineWeb) and 0.086 (code). Fold rates are higher than full-stream rates (for example, xz fold mean 2.83 bits/character for Wikipedia versus 2.50 for the full stream) because each fold is one tenth of the data and sees less cross-document repetition.
+
+\input{table_compression.tex}
+
+\subsection{One bit scale}
+\Cref{tab:unified} puts all stores on one scale, and \Cref{fig:timeline} and \Cref{fig:capacity}b plot it. The main comparisons:
+\begin{itemize}
+  \item \textbf{Wikipedia versus the genome.} Compressed English Wikipedia text is about $8.26\times 10^{10}$ bits (10.3~GB), $13.5\times$ the raw haploid genome and $165\times$ its constrained fraction. The bzip2 dump file is $2.08\times 10^{11}$ bits (26.0~GB), $34.1\times$ the genome.
+  \item \textbf{Code and web corpora.} The Stack~v2 training set is about $3.95\times 10^{12}$ compressed bits ($646\times$ the genome, $47.8\times$ compressed Wikipedia). Dolma's 11~TB is about $2.72\times 10^{13}$ bits. FineWeb's 15 trillion tokens are about $1.66\times 10^{14}$ compressed bits ($2.72\times 10^{4}\times$ the genome, about $2{,}012\times$ Wikipedia). For reference, the Software Heritage archive, the source of The Stack~v2, listed 32.2 billion unique content objects and 468 million origins on the access date~\citep{swhcounters}.
+  \item \textbf{World storage.} The 2007 estimate of $2.9\times 10^{20}$ optimally compressed bytes equals $2.32\times 10^{21}$ bits, $3.8\times 10^{11}$ times the genome and $3.8\times 10^{5}$ times the explicit neocortex estimate. This is a capacity of storage devices, including copies, images, audio and video, not a measure of unique knowledge.
+  \item \textbf{Historical scenarios.} Under our assumptions the Library of Alexandria scenario is $2.3$--$7.9\times 10^{9}$ bits, around the size of the genome. Western European manuscript production in the fifteenth century is $3.9$--$7.7\times 10^{12}$ bits, printed books in 1454--1500 are $0.97$--$1.9\times 10^{13}$ bits, and printed books in the eighteenth century are $0.76$--$1.5\times 10^{15}$ bits. Printed-book production rose about $78\times$ from 1454--1500 to the eighteenth century.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Biological, cultural and LLM memory stores on one bit scale. Scenario rows are order-of-magnitude estimates with stated assumptions (\Cref{sec:methods}). MB, GB, TB and EB are decimal. ``x genome'' divides by the raw haploid genome ($6.11\times 10^9$ bits).}
+\label{tab:unified}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{6.3cm}lrrr@{}}
+\toprule
+\textbf{Store} & \textbf{Date} & \textbf{Bits} & \textbf{Bytes} & \textbf{x genome} \\
+\midrule
+Haploid human genome (raw, 2 bits/base) & biology & 6.11e9 & 764 MB & 1.00x \\
+Human genome, constrained fraction (8.2\%) & biology & 5.01e8 & 62.6 MB & 0.08x \\
+Adult neocortex, explicit wiring + strengths & biology & 6.15e15 & 769 TB & 1.0e6 \\
+\addlinespace
+Library of Alexandria (200k--700k rolls, scenario) & c.\ 3rd c.\ BCE & 2.3e9--7.9e9 & 284 MB--993 MB & 0.37x--1.30x \\
+W.\ European manuscripts produced, 15th c.\ (scenario) & 1401--1500 & 3.9e12--7.7e12 & 483 GB--965 GB & 632x--1.3e3 \\
+W.\ European printed books, 1454--1500 (scenario) & 1454--1500 & 9.7e12--1.9e13 & 1.22 TB--2.43 TB & 1.6e3--3.2e3 \\
+W.\ European printed books, 18th c.\ (scenario) & 1701--1800 & 7.6e14--1.5e15 & 95 TB--190 TB & 1.2e5--2.5e5 \\
+\addlinespace
+World technological storage capacity, 2007 & 2007 & 2.32e21 & 290 EB & 3.8e11 \\
+English Wikipedia (plain text, compressed) & 2026 & 8.26e10 & 10.3 GB & 13.5x \\
+English Wikipedia dump (pages-articles, bz2) & 2026 & 2.08e11 & 26 GB & 34.1x \\
+The Stack v2 training set ($\sim$3 TB code, compressed) & 2024 & 3.95e12 & 493 GB & 646x \\
+Dolma (11 TB curated text, compressed) & 2024 & 2.72e13 & 3.4 TB & 4.5e3 \\
+FineWeb (15T tokens, compressed) & 2024 & 1.66e14 & 20.8 TB & 2.7e4 \\
+\addlinespace
+LLM, 1B parameters (2.0--3.6 bits/param) & LLM & 2.0e9--3.6e9 & 250 MB--450 MB & 0.33x--0.59x \\
+LLM, 7B parameters (2.0--3.6 bits/param) & LLM & 1.4e10--2.5e10 & 1.75 GB--3.15 GB & 2.29x--4.12x \\
+LLM, 70B parameters (2.0--3.6 bits/param) & LLM & 1.4e11--2.5e11 & 17.5 GB--31.5 GB & 22.9x--41.2x \\
+LLM, 405B parameters (2.0--3.6 bits/param) & LLM & 8.1e11--1.5e12 & 101 GB--182 GB & 133x--239x \\
+LLM, 1T parameters (2.0--3.6 bits/param) & LLM & 2.0e12--3.6e12 & 250 GB--450 GB & 327x--589x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_external_memory_timeline.pdf}
+  \caption{Timeline of external memory on a log bit scale. (a) Full history, with the Library of Alexandria scenario. (b) Zoom on 1300 to today. Numbered markers are explained below the panels. Historical book rows are scenario estimates of produced copies. Modern stores use measured compression rates. Orange bars at the right of (b) show LLM parametric capacity from 1B (bottom) to 1T parameters (top), at 2.0 to 3.6 bits per parameter. In (b), markers 6, 7 and 8 are dated 2024 to 2026 and are spaced horizontally so they can be read.}
+  \label{fig:timeline}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_compression_capacity.pdf}
+  \caption{(a) Measured compressed bits per character for Wikipedia plain text, FineWeb web text and CPython standard-library code, with four compressors. (b) Biological, cultural and LLM stores ordered by size on a log bit scale. Bars span ranges: 2.0 to 3.6 bits per parameter for LLMs, and the stated scenario ranges for Alexandria.}
+  \label{fig:capacity}
+\end{figure}
+
+\subsection{LLM capacity against cultural stores}
+\Cref{tab:llm} and \Cref{fig:knowledge} compare parametric capacity with the stores. A 1B-parameter model holds $2.0$--$3.6\times 10^{9}$ bits, $0.33$--$0.59\times$ the genome. A 7B model holds $1.4$--$2.5\times 10^{10}$ bits, $2.3$--$4.1\times$ the genome but only $0.17$--$0.31\times$ compressed Wikipedia text. A 70B model holds $1.4$--$2.5\times 10^{11}$ bits ($3.1\times$ compressed Wikipedia at 3.6 bits/parameter). A 405B model holds $0.81$--$1.46\times 10^{12}$ bits, and a 1T model $2.0$--$3.6\times 10^{12}$ bits, $327$--$589\times$ the genome but still below the compressed Stack~v2 training set ($3.95\times 10^{12}$ bits) at the 2.0 end and comparable at the 3.6 end. Even a 1T model at 3.6 bits/parameter holds only $5.9\times 10^{-4}$ of the explicit neocortex estimate.
+
+Matching compressed English Wikipedia ($8.26\times 10^{10}$ bits) would take about 41 billion parameters at 2.0 bits/parameter, or about 23 billion at 3.6. Matching the compressed FineWeb corpus ($1.66\times 10^{14}$ bits) would take about $8.3\times 10^{13}$ parameters at 2.0 bits/parameter. A 1T-parameter model trained for one epoch on FineWeb sees about 166 compressed bits of text per parameter, or about 537 raw UTF-8 bits per parameter. The training corpus is therefore much larger than the model's capacity, which is consistent with models learning a compressed, generalized summary rather than a copy of their training data~\citep{morris2025}.
+
+\input{table_llm.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig3_knowledge_vs_text.pdf}
+  \caption{LLM parametric capacity at 2.0 and 3.6 bits per parameter, compared with compressed English Wikipedia text ($8.3\times 10^{10}$ bits, measured rate), the upper estimate of tuple knowledge in Wikipedia plus textbooks ($<1.4\times 10^{10}$ bits; Allen-Zhu and Li, 2024), and the haploid genome ($6.1\times 10^{9}$ bits).}
+  \label{fig:knowledge}
+\end{figure}
+
+\subsection{Text bits are not knowledge bits}
+\Cref{fig:knowledge} shows why the comparison depends on the definition of a bit. Our compressed Wikipedia estimate, $8.26\times 10^{10}$ bits, is $5.9\times$ the Allen-Zhu and Li upper estimate of fewer than $1.4\times 10^{10}$ bits of knowledge in Wikipedia plus textbooks. The two numbers measure different things. Compressed text counts the bits needed to reproduce the wording, including style, redundancy that general-purpose compressors cannot remove, and repeated phrasing. Tuple knowledge counts facts such as (USA, capital, Washington D.C.). Dividing $1.4\times 10^{10}$ bits by their 20.5 billion words gives fewer than 0.68 bits of tuple knowledge per word, while our measured compressed text is 15.45 bits per word. Both views are useful: text bits bound the size of the external store, and tuple bits bound the factual content a model can hold. On either view, a 7B model is in the same range as Wikipedia's tuple knowledge, as Allen-Zhu and Li state, but far below the compressed text of web-scale corpora.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{My take: the genome builds a reader, culture writes the content.}
+The numbers support the cultural-niche view. The genome is small and nearly fixed across individuals and centuries, while external stores grew from tablets to libraries, print and digital archives. Under our scenario assumptions, the volume of printed copies produced in Western Europe in the eighteenth century already exceeds the explicit neocortex estimate, and world storage capacity in 2007 exceeds it by about $3.8\times 10^{5}$. These are capacity and copy counts, not unique knowledge, but the direction is clear: the information available to a human learner is overwhelmingly external.
+
+\paragraph{My take: LLMs are cultural distillers, and retrieval is external memory again.}
+An LLM's weights are trained on cultural text and code. At 2.0 to 3.6 bits per parameter, even a 1T model holds less than the compressed FineWeb corpus by a factor of about 46 to 83, and less than the explicit neocortex estimate by more than three orders of magnitude. My take is that this is not a failure of scaling but the same design biology uses: a capacity-limited parametric memory that learns regularities, plus access to an external store. Retrieval-augmented systems, tool use and code execution move LLMs back toward the human arrangement, where competence comes from reading external memory rather than storing all of it in the weights.
+
+\paragraph{My take: scaling data is scaling culture.}
+If model competence is distilled from cultural stores, then the supply and quality of those stores matter as much as parameter counts. Web corpora contain duplicates, boilerplate and low-quality text, which is why curation efforts such as FineWeb, Dolma and RefinedWeb~\citep{refinedweb2023} exist. The measured gap between raw and compressed sizes, about $3.2\times$ for text, is a reminder that raw byte counts overstate unique content.
+
+\section{Limitations, Ethics, and Broader Impact}
+\label{sec:limitations}
+
+\paragraph{Limitations.}
+First, general-purpose compressors give upper bounds on entropy; neural language-model compressors would give smaller bit counts~\citep{deleTang2023}, so corpus estimates should be read as upper bounds on compressible text information. Second, the Wikipedia estimate multiplies an official word count by a bits-per-word rate measured on 371 random articles; random articles are often short, and the sample may not match the word-weighted corpus exactly. Third, corpus sizes reported in TB are treated as $10^{12}$ bytes of text, and token-to-byte conversion for FineWeb uses the GPT-2 token counts reported by the dataset. Fourth, historical rows are scenarios with assumed words per roll or book, and they count copies, not unique works. Fifth, the 2.0 and 3.6 bits/parameter figures come from controlled studies on models far smaller than frontier systems, and capacity for useful knowledge may differ from memorization capacity. Sixth, bits are not meaning: a store can be large and still be redundant or low quality.
+
+\paragraph{Ethics and Broader Impact.}
+This study uses only public text, public code and published aggregate statistics. No personal data were collected, and raw downloads were deleted after measurement. The comparison of bits does not rank cultures or people, and it does not imply that information quantity equals value. We see no direct misuse risk in measuring compression of public corpora.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We measured the compressibility of real Wikipedia, web and code samples and placed biological, cultural and LLM memory stores on one bit scale. Compressed English Wikipedia is about $13.5\times$ the haploid genome; the Stack~v2 training set about $646\times$; FineWeb about $2.7\times 10^{4}\times$; and world storage capacity in 2007 about $3.8\times 10^{11}\times$. LLM parametric capacity at 2.0 to 3.6 bits per parameter grows from below the genome at 1B parameters to $327$--$589$ genomes at 1T, yet remains far below web-scale cultural corpora and the explicit neocortex estimate. The scaling of human capability over history sits mostly outside the genome, in writing, code and institutions, and LLMs follow the same pattern: their competence is distilled from cultural text, while their weights are a capacity-limited summary of an external memory.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Measurement Details and Reproducibility}
+\label{app:details}
+
+\paragraph{Code.} \texttt{code/experiment.py} fetches the samples, compresses them and writes \texttt{results/compression\_measured.json}. \texttt{code/analyze.py} computes the unified bit table, writes \texttt{results/summary.json} and \texttt{results/tables/*.csv}, and produces Figures~\ref{fig:timeline}, \ref{fig:capacity} and~\ref{fig:knowledge}. Tables were typeset with the content graphics harness (\texttt{cgh table}), and the concept diagram with \texttt{cgh arch}.
+
+\paragraph{Compressor versions.} gzip, bzip2, xz and zstd were the system binaries or Python standard-library modules (\texttt{gzip}, \texttt{bz2}, \texttt{lzma}); zstd was run as \texttt{zstd -19}. Streams were joined with blank lines between Wikipedia and FineWeb documents and with newlines between code files.
+
+\paragraph{Sample statistics.} Wikipedia: 371 articles, 1{,}329{,}677 characters, 6.21 characters per word. FineWeb: 1{,}500 documents, 4{,}476{,}980 characters, 5.93 characters per word, 4.475 UTF-8 bytes per GPT-2 token. Code: 536 files, 10{,}153{,}875 characters.
+
+\paragraph{Derived quantities.} Compressed bits per word: Wikipedia 15.45, FineWeb 14.78, code 12.07. FineWeb compressed bits per GPT-2 token: 1.108. Wikipedia compressed bits: $5{,}347{,}065{,}962 \times 15.45 = 8.26\times 10^{10}$.
+
+\end{document}

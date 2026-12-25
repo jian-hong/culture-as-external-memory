@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{LLM parametric capacity at 2.0 bits per parameter (Allen-Zhu and Li, 2024) and 3.6 bits per parameter (Morris et al., 2025), compared with the haploid genome, compressed English Wikipedia text and the explicit neocortex estimate from Paper 1.}
+\label{tab:llm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Params} & \textbf{Bits at 2.0/param} & \textbf{Bits at 3.6/param} & \textbf{2.0 / genome} & \textbf{3.6 / genome} & \textbf{3.6 / Wikipedia} & \textbf{3.6 / neocortex} \\
+\midrule
+1B & 2.0e9 & 3.6e9 & 0.33x & 0.59x & 0.04x & 5.9e-7 \\
+7B & 1.4e10 & 2.5e10 & 2.29x & 4.12x & 0.31x & 4.1e-6 \\
+70B & 1.4e11 & 2.5e11 & 22.9x & 41.2x & 3.05x & 4.1e-5 \\
+405B & 8.1e11 & 1.5e12 & 132.6x & 238.6x & 18x & 2.4e-4 \\
+1T & 2.0e12 & 3.6e12 & 327.3x & 589.2x & 44x & 5.9e-4 \\
+\bottomrule
+\end{tabular}
+\end{table}

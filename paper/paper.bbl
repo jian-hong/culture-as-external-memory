@@ -1,0 +1,201 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allen-Zhu and Li(2024)]{allenzhu2024}
+Zeyuan Allen-Zhu and Yuanzhi Li.
+\newblock {Physics of Language Models: Part 3.3, Knowledge Capacity Scaling
+  Laws}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.05405}.
+
+\bibitem[Bartol et~al.(2015)Bartol, Bromer, Kinney, Chirillo, Bourne, Harris,
+  and Sejnowski]{bartol2015}
+Thomas~M Bartol, Cailey Bromer, Justin Kinney, Michael~A Chirillo, Jennifer~N
+  Bourne, Kristen~M Harris, and Terrence~J Sejnowski.
+\newblock {Nanoconnectomic upper bound on the variability of synaptic
+  plasticity}.
+\newblock \emph{eLife}, 4:\penalty0 e10778, 2015.
+\newblock \doi{10.7554/elife.10778}.
+
+\bibitem[Boyd et~al.(2011)Boyd, Richerson, and Henrich]{boyd2011}
+Robert Boyd, Peter~J. Richerson, and Joseph Henrich.
+\newblock {The cultural niche: Why social learning is essential for human
+  adaptation}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 108:\penalty0
+  10918--10925, 2011.
+\newblock \doi{10.1073/pnas.1100290108}.
+
+\bibitem[Buringh and Zanden(2009)]{buringh2009}
+Eltjo Buringh and Jan Luiten~Van Zanden.
+\newblock {Charting the ``Rise of the West'': Manuscripts and Printed Books in
+  Europe, A Long-Term Perspective from the Sixth through Eighteenth Centuries}.
+\newblock \emph{The Journal of Economic History}, 69:\penalty0 409--445, 2009.
+\newblock \doi{10.1017/s0022050709000837}.
+
+\bibitem[de~Sola~Pool(1983)]{desolaPool1983}
+Ithiel de~Sola~Pool.
+\newblock {Tracking the Flow of Information}.
+\newblock \emph{Science}, 221:\penalty0 609--613, 1983.
+\newblock \doi{10.1126/science.221.4611.609}.
+
+\bibitem[Del\'etang et~al.(2023)Del\'etang, Ruoss, Duquenne, Catt, Genewein,
+  Mattern, Grau-Moya, Wenliang, Aitchison, Orseau, Hutter, and
+  Veness]{deleTang2023}
+Gr\'egoire Del\'etang, Anian Ruoss, Paul-Ambroise Duquenne, Elliot Catt, Tim
+  Genewein, Christopher Mattern, Jordi Grau-Moya, Li~Kevin Wenliang, Matthew
+  Aitchison, Laurent Orseau, Marcus Hutter, and Joel Veness.
+\newblock {Language Modeling Is Compression}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.10668}.
+
+\bibitem[{Encyclopaedia Britannica}(2026)]{britannicaalex}
+{Encyclopaedia Britannica}.
+\newblock {How many papyrus rolls may the Library of Alexandria have held at
+  its height?}
+\newblock
+  \url{https://www.britannica.com/place/How-many-papyrus-rolls-may-the-Library-of-Alexandria-have-held-at-its-height},
+  2026.
+\newblock Accessed 25 December 2026. Ancient estimates range from more than
+  200,000 to 700,000 rolls.
+
+\bibitem[Henrich(2004)]{henrich2004}
+Joseph Henrich.
+\newblock {Demography and Cultural Evolution: How Adaptive Cultural Processes
+  Can Produce Maladaptive Losses: The Tasmanian Case}.
+\newblock \emph{American Antiquity}, 69:\penalty0 197--214, 2004.
+\newblock \doi{10.2307/4128416}.
+
+\bibitem[Henrich and McElreath(2003)]{mcelreath2003}
+Joseph Henrich and Richard McElreath.
+\newblock {The evolution of cultural evolution}.
+\newblock \emph{Evolutionary Anthropology: Issues, News, and Reviews},
+  12:\penalty0 123--135, 2003.
+\newblock \doi{10.1002/evan.10110}.
+
+\bibitem[Hilbert and L\'opez(2011)]{hilbert2011}
+Martin Hilbert and Priscila L\'opez.
+\newblock {The World's Technological Capacity to Store, Communicate, and
+  Compute Information}.
+\newblock \emph{Science}, 332:\penalty0 60--65, 2011.
+\newblock \doi{10.1126/science.1200970}.
+
+\bibitem[Lozhkov et~al.(2024)Lozhkov, Li, Allal, Cassano, Lamy-Poirier, Tazi,
+  Tang, Pykhtar, Liu, Wei, Liu, Tian, et~al.]{stackv2_2024}
+Anton Lozhkov, Raymond Li, Loubna~Ben Allal, Federico Cassano, Joel
+  Lamy-Poirier, Nouamane Tazi, Ao~Tang, Dmytro Pykhtar, Jiawei Liu, Yuxiang
+  Wei, Tianyang Liu, Max Tian, et~al.
+\newblock {StarCoder 2 and The Stack v2: The Next Generation}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.19173}.
+
+\bibitem[Morris et~al.(2025)Morris, Sitawarin, Guo, Kokhlikyan, Suh, Rush,
+  Chaudhuri, and Mahloujifar]{morris2025}
+John~X. Morris, Chawin Sitawarin, Chuan Guo, Narine Kokhlikyan, G.~Edward Suh,
+  Alexander~M. Rush, Kamalika Chaudhuri, and Saeed Mahloujifar.
+\newblock {How much do language models memorize?}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.24832}.
+
+\bibitem[Nissen(2016)]{nissen2016}
+Hans-J\"org Nissen.
+\newblock {Uruk: Early Administration Practices and the Development of
+  Proto-Cuneiform Writing}.
+\newblock \emph{Arch\'eo-Nil. Revue de la soci\'et\'e pour l'\'etude des
+  cultures pr\'epharaoniques de la vall\'ee du Nil}, 26:\penalty0 33--48, 2016.
+\newblock \doi{10.3406/arnil.2016.1102}.
+
+\bibitem[Nurk et~al.(2022)Nurk, Koren, Rhie, Rautiainen, Bzikadze, Mikheenko,
+  Vollger, Altemose, Uralsky, Gershman, et~al.]{nurk2022}
+Sergey Nurk, Sergey Koren, Arang Rhie, Mikko Rautiainen, Andrey~V. Bzikadze,
+  Alla Mikheenko, Mitchell~R. Vollger, Nicolas Altemose, Lev Uralsky, Ariel
+  Gershman, et~al.
+\newblock {The complete sequence of a human genome}.
+\newblock \emph{Science}, 376:\penalty0 44--53, 2022.
+\newblock \doi{10.1126/science.abj6987}.
+
+\bibitem[Oo(2026{\natexlab{a}})]{oo2026development}
+Jian Hong~(Gerald) Oo.
+\newblock {Development as Decoding: Indirect Encodings in Brains and Networks},
+  2026{\natexlab{a}}.
+\newblock Preprint, Paper 3 in the Biology vs. AI series, Huawei International.
+
+\bibitem[Oo(2026{\natexlab{b}})]{oo2026genome}
+Jian Hong~(Gerald) Oo.
+\newblock {The Genome Is a Decoder Prompt, Not a Checkpoint},
+  2026{\natexlab{b}}.
+\newblock Preprint, Paper 1 in the Biology vs. AI series, Huawei International.
+
+\bibitem[Pakkenberg(2003)]{pakkenberg2003}
+B~Pakkenberg.
+\newblock {Aging and the human neocortex}.
+\newblock \emph{Experimental Gerontology}, 38:\penalty0 95--99, 2003.
+\newblock \doi{10.1016/s0531-5565(02)00151-1}.
+
+\bibitem[Penedo et~al.(2023)Penedo, Malartic, Hesslow, Cojocaru, Cappelli,
+  Alobeidli, Pannier, Almazrouei, and Launay]{refinedweb2023}
+Guilherme Penedo, Quentin Malartic, Daniel Hesslow, Ruxandra Cojocaru,
+  Alessandro Cappelli, Hamza Alobeidli, Baptiste Pannier, Ebtesam Almazrouei,
+  and Julien Launay.
+\newblock {The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora
+  with Web Data, and Web Data Only}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.01116}.
+
+\bibitem[Penedo et~al.(2024)Penedo, Kydl\'i\v{c}ek, allal, Lozhkov, Mitchell,
+  Raffel, Werra, and Wolf]{fineweb2024}
+Guilherme Penedo, Hynek Kydl\'i\v{c}ek, Loubna~Ben allal, Anton Lozhkov,
+  Margaret Mitchell, Colin Raffel, Leandro~Von Werra, and Thomas Wolf.
+\newblock {The FineWeb Datasets: Decanting the Web for the Finest Text Data at
+  Scale}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.17557}.
+
+\bibitem[Powell et~al.(2009)Powell, Shennan, and Thomas]{powell2009}
+Adam Powell, Stephen Shennan, and Mark~G. Thomas.
+\newblock {Late Pleistocene Demography and the Appearance of Modern Human
+  Behavior}.
+\newblock \emph{Science}, 324:\penalty0 1298--1301, 2009.
+\newblock \doi{10.1126/science.1170165}.
+
+\bibitem[Rands et~al.(2014)Rands, Meader, Ponting, and Lunter]{rands2014}
+Chris~M. Rands, Stephen Meader, Chris~P. Ponting, and Gerton Lunter.
+\newblock {8.2\% of the Human Genome Is Constrained: Variation in Rates of
+  Turnover across Functional Element Classes in the Human Lineage}.
+\newblock \emph{PLoS Genetics}, 10:\penalty0 e1004525, 2014.
+\newblock \doi{10.1371/journal.pgen.1004525}.
+
+\bibitem[{Software Heritage}(2026)]{swhcounters}
+{Software Heritage}.
+\newblock {Software Heritage archive counters (API /api/1/stat/counters/)}.
+\newblock \url{https://archive.softwareheritage.org/api/1/stat/counters/},
+  2026.
+\newblock Accessed 25 December 2026: 32,185,022,800 content objects;
+  468,334,784 origins.
+
+\bibitem[Soldaini et~al.(2024)Soldaini, Kinney, Bhagia, Schwenk, Atkinson,
+  Authur, Bogin, Chandu, Dumas, Elazar, Hofmann, Jha, et~al.]{dolma2024}
+Luca Soldaini, Rodney Kinney, Akshita Bhagia, Dustin Schwenk, David Atkinson,
+  Russell Authur, Ben Bogin, Khyathi Chandu, Jennifer Dumas, Yanai Elazar,
+  Valentin Hofmann, Ananya~Harsh Jha, et~al.
+\newblock {Dolma: an Open Corpus of Three Trillion Tokens for Language Model
+  Pretraining Research}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.00159}.
+
+\bibitem[{Wikimedia Foundation}(2026{\natexlab{a}})]{wikidumps}
+{Wikimedia Foundation}.
+\newblock {English Wikipedia database dump, pages-articles.xml.bz2 (dump
+  2026-12-01)}.
+\newblock
+  \url{https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2},
+  2026{\natexlab{a}}.
+\newblock Accessed 25 December 2026: file size 26,008,885,529 bytes.
+
+\bibitem[{Wikimedia Foundation}(2026{\natexlab{b}})]{wikistats}
+{Wikimedia Foundation}.
+\newblock {English Wikipedia site statistics (MediaWiki API, action=query,
+  meta=siteinfo, siprop=statistics)}.
+\newblock
+  \url{https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics},
+  2026{\natexlab{b}}.
+\newblock Accessed 25 December 2026: 7,280,672 content articles; 5,347,065,962
+  words in content articles.
+
+\end{thebibliography}

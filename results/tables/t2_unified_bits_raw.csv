@@ -1,0 +1,19 @@
+store,era,bits_lo,bits_hi,basis,kind
+"Haploid human genome (raw, 2 bits/base)",biology,6110000000.0,6110000000.0,Nurk 2022; Paper 1,bio
+"Human genome, constrained fraction (8.2%)",biology,501020000.0,501020000.0,Rands 2014; Paper 1,bio
+"Adult neocortex, explicit wiring + strengths",biology,6153794127974361.0,6153794127974361.0,Pakkenberg 2003; Bartol 2015; Paper 1,bio
+"Library of Alexandria (200k-700k rolls, scenario)",c. 3rd c. BCE,2269315238.5677137,7942603334.986999,roll counts (Britannica) x measured words/article x bits/word,scenario
+"W. European manuscripts produced, 15th c. (scenario)",1401-1500,3861783176730.3496,7723566353460.699,Buringh & van Zanden 2009 x 50k-100k words/book,scenario
+"W. European printed books, 1454-1500 (scenario)",1454-1500,9724829508763.244,19449659017526.49,Buringh & van Zanden 2009 x 50k-100k words/book,scenario
+"W. European printed books, 18th c. (scenario)",1701-1800,760029145135032.9,1520058290270065.8,Buringh & van Zanden 2009 x 50k-100k words/book,scenario
+"World technological storage capacity, 2007",2007,2.32e+21,2.32e+21,Hilbert & Lopez 2011 (optimally compressed),cultural
+"English Wikipedia (plain text, compressed)",2026,82610699583.06638,82610699583.06638,Wikimedia statistics x measured bits/word,cultural
+"English Wikipedia dump (pages-articles, bz2)",2026,208071084232,208071084232,dumps.wikimedia.org file size (wikitext + markup),cultural
+"The Stack v2 training set (~3 TB code, compressed)",2024,3947324793611.5747,3947324793611.5747,Lozhkov 2024 x measured code bits/byte,cultural
+"Dolma (11 TB curated text, compressed)",2024,27224081246792.055,27224081246792.055,Soldaini 2024 x measured web bits/byte,cultural
+"FineWeb (15T tokens, compressed)",2024,166222126878567.94,166222126878567.94,Penedo 2024 x measured bits/token,cultural
+"LLM parametric capacity, 1B params (2.0-3.6 bits/param)",LLM,2000000000.0,3600000000.0,Allen-Zhu & Li 2024; Morris 2025,llm
+"LLM parametric capacity, 7B params (2.0-3.6 bits/param)",LLM,14000000000.0,25200000000.0,Allen-Zhu & Li 2024; Morris 2025,llm
+"LLM parametric capacity, 70B params (2.0-3.6 bits/param)",LLM,140000000000.0,252000000000.0,Allen-Zhu & Li 2024; Morris 2025,llm
+"LLM parametric capacity, 405B params (2.0-3.6 bits/param)",LLM,810000000000.0,1458000000000.0,Allen-Zhu & Li 2024; Morris 2025,llm
+"LLM parametric capacity, 1T params (2.0-3.6 bits/param)",LLM,2000000000000.0,3600000000000.0,Allen-Zhu & Li 2024; Morris 2025,llm

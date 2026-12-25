@@ -1,0 +1,31 @@
+title: "Culture as external memory: where unlimited scaling really comes from"
+subtitle: "A small genome builds a learner; writing, code and institutions store what no single brain or genome can hold"
+theme: paper
+footer: "Jian Hong (Gerald) Oo · AI Engineer, Ascend AI FAE from Huawei International · Paper 4 (Dec 2026)"
+kpis:
+  - {value: "6.11e9", label: "bits in the haploid genome (764 MB)"}
+  - {value: "13.5x", label: "compressed English Wikipedia vs genome"}
+  - {value: "2.0-3.6", label: "bits of capacity per LLM parameter"}
+  - {value: "3.8e11x", label: "world storage in 2007 vs genome"}
+stages:
+  - title: Biological seed
+    icon: dna
+    nodes:
+      - {tag: biology, title: "Genome: 6.11e9 bits", detail: "501 Mbits constrained (8.2%). Builds a brain that learns; it does not store the culture"}
+      - {tag: learner, title: "Social learner", detail: "Boyd, Richerson and Henrich (2011): nobody is smart enough to invent their survival kit alone"}
+  - title: External stores
+    icon: book
+    highlight: true
+    nodes:
+      - {tag: writing, title: "Writing and libraries", detail: "From late 4th millennium BCE tablets to manuscripts and print (Buringh and van Zanden 2009)"}
+      - {tag: digital, title: "Digital cultural stores", detail: "Wikipedia 8.3e10 bits compressed; Stack v2 training set 3.9e12 bits; FineWeb 1.7e14 bits"}
+  - title: Transmission
+    icon: users
+    nodes:
+      - {tag: culture, title: "Cumulative culture", detail: "Copying, teaching and institutions carry knowledge across generations (Henrich 2004)"}
+      - {tag: training, title: "LLM pretraining", detail: "Models read cultural text and code at web scale (FineWeb 15T tokens, Dolma 3T tokens)"}
+  - title: Distilled capacity
+    icon: cpu
+    nodes:
+      - {tag: brain, title: "Adult neocortex: 6.2e15 bits", detail: "Explicit wiring estimate from Paper 1, written largely by experience after birth"}
+      - {tag: LLM, title: "LLM weights: 2.0-3.6 bits/param", detail: "7B model: 1.4e10 to 2.5e10 bits; 1T model: 2.0e12 to 3.6e12 bits"}

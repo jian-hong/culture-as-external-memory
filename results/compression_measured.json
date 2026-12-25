@@ -1,0 +1,201 @@
+{
+ "seed": 42,
+ "date": "2026-12-25 10:39 +08",
+ "wikipedia_siteinfo": {
+  "pages": 66659569,
+  "articles": 7280672,
+  "edits": 1388447432,
+  "images": 982466,
+  "users": 56063707,
+  "activeusers": 243452,
+  "admins": 812,
+  "jobs": 0,
+  "cirrussearch-article-words": 5347065962,
+  "queued-massmessages": 0
+ },
+ "wikipedia_plaintext": {
+  "n_docs": 371,
+  "chars": 1329677,
+  "utf8_bytes": 1337071,
+  "words": 214133,
+  "gzip9_bytes": 508710,
+  "bzip2_9_bytes": 413537,
+  "xz9e_bytes": 416352,
+  "zstd19_bytes": 427023,
+  "gzip9_ratio": 2.6283560378211557,
+  "gzip9_bits_per_char": 3.06065307589738,
+  "gzip9_bits_per_byte": 3.043727670407929,
+  "bzip2_9_ratio": 3.233256032712913,
+  "bzip2_9_bits_per_char": 2.4880448409651366,
+  "bzip2_9_bits_per_byte": 2.474285957888549,
+  "xz9e_ratio": 3.211395645991853,
+  "xz9e_bits_per_char": 2.5049812849285953,
+  "xz9e_bits_per_byte": 2.4911287433502034,
+  "zstd19_ratio": 3.131145160799301,
+  "zstd19_bits_per_char": 2.569183343022403,
+  "zstd19_bits_per_byte": 2.554975764189037,
+  "best_codec": "bzip2_9",
+  "best_bits_per_char": 2.4880448409651366,
+  "best_bits_per_byte": 2.474285957888549,
+  "best_ratio": 3.233256032712913,
+  "sample_titles_first10": [
+   "D. Kimbrough Oller",
+   "Kepler space telescope",
+   "Kasra Naji",
+   "Te Amar\u00e9 (Gloria Estefan song)",
+   "Beta-phellandrene synthase (neryl-diphosphate-cyclizing)",
+   "Qatar Financial Centre",
+   "Duchess Charlotte Georgine of Mecklenburg-Strelitz",
+   "Park Han-sol",
+   "Zorka Velimirovi\u0107",
+   "Marcus Bundgaard"
+  ],
+  "fold_spread": {
+   "xz9e": {
+    "k": 10,
+    "mean": 2.8344845224417576,
+    "sd": 0.10798405788434563,
+    "min": 2.6438716806968503,
+    "max": 2.9998800920021367
+   },
+   "bzip2_9": {
+    "k": 10,
+    "mean": 2.7449672112947963,
+    "sd": 0.1147853138981598,
+    "min": 2.548893140202241,
+    "max": 2.9185170650882415
+   },
+   "zstd19": {
+    "k": 10,
+    "mean": 2.9106965634524604,
+    "sd": 0.11772696654899426,
+    "min": 2.699203692267689,
+    "max": 3.0906613471118525
+   }
+  },
+  "per_doc_xz_ratio": 2.2276044514382494
+ },
+ "python_stdlib_code": {
+  "n_docs": 536,
+  "chars": 10153875,
+  "utf8_bytes": 10155366,
+  "words": 1106613,
+  "gzip9_bytes": 2318333,
+  "bzip2_9_bytes": 1849283,
+  "xz9e_bytes": 1670272,
+  "zstd19_bytes": 1706071,
+  "gzip9_ratio": 4.380460442913076,
+  "gzip9_bits_per_char": 1.8265602048479028,
+  "gzip9_bits_per_byte": 1.8262920312276287,
+  "bzip2_9_ratio": 5.49151536027747,
+  "bzip2_9_bits_per_char": 1.4570067092612426,
+  "bzip2_9_bits_per_byte": 1.4567927930908644,
+  "xz9e_ratio": 6.080067198635911,
+  "xz9e_bits_per_char": 1.3159681402420258,
+  "xz9e_bits_per_byte": 1.3157749312038582,
+  "zstd19_ratio": 5.952487323212223,
+  "zstd19_bits_per_char": 1.3441733328409105,
+  "zstd19_bits_per_byte": 1.3439759827464612,
+  "best_codec": "xz9e",
+  "best_bits_per_char": 1.3159681402420258,
+  "best_bits_per_byte": 1.3157749312038582,
+  "best_ratio": 6.080067198635911,
+  "python_version": "3.13.5",
+  "fold_spread": {
+   "xz9e": {
+    "k": 10,
+    "mean": 1.5295813578750628,
+    "sd": 0.08589707791742683,
+    "min": 1.3395788140828349,
+    "max": 1.6872408127949023
+   },
+   "bzip2_9": {
+    "k": 10,
+    "mean": 1.5751718375845623,
+    "sd": 0.08496643597795832,
+    "min": 1.3720746253753926,
+    "max": 1.6866909349675128
+   },
+   "zstd19": {
+    "k": 10,
+    "mean": 1.573846525181358,
+    "sd": 0.08420984807948023,
+    "min": 1.3904467844881219,
+    "max": 1.7302283205949462
+   }
+  },
+  "per_doc_xz_ratio": 4.244230592404978
+ },
+ "fineweb_web_text": {
+  "n_docs": 1500,
+  "chars": 4476980,
+  "utf8_bytes": 4508338,
+  "words": 754704,
+  "gzip9_bytes": 1776878,
+  "bzip2_9_bytes": 1406952,
+  "xz9e_bytes": 1394720,
+  "zstd19_bytes": 1416799,
+  "gzip9_ratio": 2.5372242776375193,
+  "gzip9_bits_per_char": 3.1751368109752556,
+  "gzip9_bits_per_byte": 3.153051967265986,
+  "bzip2_9_ratio": 3.2043296430866155,
+  "bzip2_9_bits_per_char": 2.5141090645926494,
+  "bzip2_9_bits_per_byte": 2.4966220367683167,
+  "xz9e_ratio": 3.232432316163818,
+  "xz9e_bits_per_char": 2.4922514730912355,
+  "xz9e_bits_per_byte": 2.474916476981096,
+  "zstd19_ratio": 3.1820589935481323,
+  "zstd19_bits_per_char": 2.531704854611814,
+  "zstd19_bits_per_byte": 2.5140954382745924,
+  "best_codec": "xz9e",
+  "best_bits_per_char": 2.4922514730912355,
+  "best_bits_per_byte": 2.474916476981096,
+  "best_ratio": 3.232432316163818,
+  "gpt2_tokens_reported": 1006884,
+  "chars_per_gpt2_token": 4.443393677921191,
+  "utf8_bytes_per_gpt2_token": 4.474537285327804,
+  "sample_offsets": [
+   419610,
+   1458591,
+   1719583,
+   1867825,
+   2341057,
+   3744854,
+   4108603,
+   4614226,
+   9149732,
+   9906820,
+   10727801,
+   11353133,
+   12355936,
+   12426342,
+   12441152
+  ],
+  "fold_spread": {
+   "xz9e": {
+    "k": 10,
+    "mean": 2.768743793529352,
+    "sd": 0.1077347988209944,
+    "min": 2.4662903620455445,
+    "max": 2.824897440406365
+   },
+   "bzip2_9": {
+    "k": 10,
+    "mean": 2.618932459717043,
+    "sd": 0.09836655003402331,
+    "min": 2.3448874039199805,
+    "max": 2.676288466934805
+   },
+   "zstd19": {
+    "k": 10,
+    "mean": 2.8251482723336894,
+    "sd": 0.11068723146181121,
+    "min": 2.514781346765552,
+    "max": 2.883210176784211
+   }
+  },
+  "per_doc_xz_ratio": 2.049267868449206
+ },
+ "tmp_deleted": true,
+ "seconds": 262.4
+}

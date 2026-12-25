@@ -1,0 +1,4 @@
+Sample,Docs,"Size (MB, UTF-8)",gzip-9,bzip2-9,xz-9e,zstd-19,Best ratio,Best bits/word
+"English Wikipedia (plain-text extracts, random articles)",371,1.34,3.06,2.49,2.50,2.57,3.23x,15.4
+FineWeb web text (Common Crawl derivative),"1,500",4.51,3.18,2.51,2.49,2.53,3.23x,14.8
+Open-source code (CPython 3.13 standard library),536,10.16,1.83,1.46,1.32,1.34,6.08x,12.1

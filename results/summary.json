@@ -1,0 +1,303 @@
+{
+ "measured": {
+  "wikipedia_plaintext": {
+   "n_docs": 371,
+   "chars": 1329677,
+   "utf8_bytes": 1337071,
+   "words": 214133,
+   "gzip9_bytes": 508710,
+   "bzip2_9_bytes": 413537,
+   "xz9e_bytes": 416352,
+   "zstd19_bytes": 427023,
+   "gzip9_ratio": 2.6283560378211557,
+   "bzip2_9_ratio": 3.233256032712913,
+   "xz9e_ratio": 3.211395645991853,
+   "zstd19_ratio": 3.131145160799301,
+   "gzip9_bits_per_char": 3.06065307589738,
+   "bzip2_9_bits_per_char": 2.4880448409651366,
+   "xz9e_bits_per_char": 2.5049812849285953,
+   "zstd19_bits_per_char": 2.569183343022403,
+   "best_codec": "bzip2_9",
+   "best_bits_per_char": 2.4880448409651366,
+   "best_ratio": 3.233256032712913,
+   "per_doc_xz_ratio": 2.2276044514382494,
+   "fold_spread": {
+    "xz9e": {
+     "k": 10,
+     "mean": 2.8344845224417576,
+     "sd": 0.10798405788434563,
+     "min": 2.6438716806968503,
+     "max": 2.9998800920021367
+    },
+    "bzip2_9": {
+     "k": 10,
+     "mean": 2.7449672112947963,
+     "sd": 0.1147853138981598,
+     "min": 2.548893140202241,
+     "max": 2.9185170650882415
+    },
+    "zstd19": {
+     "k": 10,
+     "mean": 2.9106965634524604,
+     "sd": 0.11772696654899426,
+     "min": 2.699203692267689,
+     "max": 3.0906613471118525
+    }
+   }
+  },
+  "python_stdlib_code": {
+   "n_docs": 536,
+   "chars": 10153875,
+   "utf8_bytes": 10155366,
+   "words": 1106613,
+   "gzip9_bytes": 2318333,
+   "bzip2_9_bytes": 1849283,
+   "xz9e_bytes": 1670272,
+   "zstd19_bytes": 1706071,
+   "gzip9_ratio": 4.380460442913076,
+   "bzip2_9_ratio": 5.49151536027747,
+   "xz9e_ratio": 6.080067198635911,
+   "zstd19_ratio": 5.952487323212223,
+   "gzip9_bits_per_char": 1.8265602048479028,
+   "bzip2_9_bits_per_char": 1.4570067092612426,
+   "xz9e_bits_per_char": 1.3159681402420258,
+   "zstd19_bits_per_char": 1.3441733328409105,
+   "best_codec": "xz9e",
+   "best_bits_per_char": 1.3159681402420258,
+   "best_ratio": 6.080067198635911,
+   "per_doc_xz_ratio": 4.244230592404978,
+   "fold_spread": {
+    "xz9e": {
+     "k": 10,
+     "mean": 1.5295813578750628,
+     "sd": 0.08589707791742683,
+     "min": 1.3395788140828349,
+     "max": 1.6872408127949023
+    },
+    "bzip2_9": {
+     "k": 10,
+     "mean": 1.5751718375845623,
+     "sd": 0.08496643597795832,
+     "min": 1.3720746253753926,
+     "max": 1.6866909349675128
+    },
+    "zstd19": {
+     "k": 10,
+     "mean": 1.573846525181358,
+     "sd": 0.08420984807948023,
+     "min": 1.3904467844881219,
+     "max": 1.7302283205949462
+    }
+   }
+  },
+  "fineweb_web_text": {
+   "n_docs": 1500,
+   "chars": 4476980,
+   "utf8_bytes": 4508338,
+   "words": 754704,
+   "gzip9_bytes": 1776878,
+   "bzip2_9_bytes": 1406952,
+   "xz9e_bytes": 1394720,
+   "zstd19_bytes": 1416799,
+   "gzip9_ratio": 2.5372242776375193,
+   "bzip2_9_ratio": 3.2043296430866155,
+   "xz9e_ratio": 3.232432316163818,
+   "zstd19_ratio": 3.1820589935481323,
+   "gzip9_bits_per_char": 3.1751368109752556,
+   "bzip2_9_bits_per_char": 2.5141090645926494,
+   "xz9e_bits_per_char": 2.4922514730912355,
+   "zstd19_bits_per_char": 2.531704854611814,
+   "best_codec": "xz9e",
+   "best_bits_per_char": 2.4922514730912355,
+   "best_ratio": 3.232432316163818,
+   "per_doc_xz_ratio": 2.049267868449206,
+   "fold_spread": {
+    "xz9e": {
+     "k": 10,
+     "mean": 2.768743793529352,
+     "sd": 0.1077347988209944,
+     "min": 2.4662903620455445,
+     "max": 2.824897440406365
+    },
+    "bzip2_9": {
+     "k": 10,
+     "mean": 2.618932459717043,
+     "sd": 0.09836655003402331,
+     "min": 2.3448874039199805,
+     "max": 2.676288466934805
+    },
+    "zstd19": {
+     "k": 10,
+     "mean": 2.8251482723336894,
+     "sd": 0.11068723146181121,
+     "min": 2.514781346765552,
+     "max": 2.883210176784211
+    }
+   },
+   "gpt2_tokens_reported": 1006884,
+   "chars_per_gpt2_token": 4.443393677921191,
+   "utf8_bytes_per_gpt2_token": 4.474537285327804
+  },
+  "bits_per_word": {
+   "wikipedia": 15.44972517080506,
+   "fineweb": 14.784286289724184,
+   "python_code": 12.07484097873421
+  },
+  "fineweb_compressed_bits_per_gpt2_token": 11.081475125237862,
+  "experiment_date": "2026-12-25 10:39 +08"
+ },
+ "derived": {
+  "genome_bits": 6110000000.0,
+  "genome_MB": 763.75,
+  "genome_constrained_bits": 501020000.0,
+  "brain_bits": 6153794127974361.0,
+  "brain_TB": 769.2242659967951,
+  "brain_over_genome": 1007167.6150530869,
+  "wiki_articles": 7280672,
+  "wiki_words": 5347065962,
+  "wiki_words_per_article": 734.4192901424484,
+  "wiki_chars_est": 33203058973.415,
+  "wiki_compressed_bits": 82610699583.06638,
+  "wiki_compressed_GB": 10.326337447883297,
+  "wiki_utf8_bits": 267101542793.5835,
+  "wiki_dump_bz2_bytes": 26008885529,
+  "wiki_dump_bz2_bits": 208071084232,
+  "wiki_over_genome": 13.520572763185987,
+  "wiki_over_genome_constrained": 164.88503369739007,
+  "wiki_bits_per_article": 11346.57619283857,
+  "stackv2_train_bits_raw": 24000000000000.0,
+  "stackv2_train_bits_compressed": 3947324793611.5747,
+  "stackv2_raw_bits_compressed": 88814807856260.44,
+  "stackv2_train_compressed_over_genome": 646.0433377433019,
+  "stackv2_train_compressed_over_wiki": 47.78224628932571,
+  "dolma_bits_raw": 88000000000000.0,
+  "dolma_bits_compressed": 27224081246792.055,
+  "fineweb_bytes_est": 67118059279917.055,
+  "fineweb_bits_raw": 536944474239336.44,
+  "fineweb_bits_compressed": 166222126878567.94,
+  "fineweb_compressed_over_genome": 27204.930749356456,
+  "fineweb_compressed_over_wiki": 2012.113778451046,
+  "fineweb_parquet_default_bytes": 53417984478442,
+  "hilbert_2007_bits": 2.32e+21,
+  "hilbert_over_genome": 379705400981.9967,
+  "hilbert_over_brain": 377003.18726191646,
+  "swh_content_files": 32185022800,
+  "swh_origins": 468334784,
+  "alexandria_bits_lo": 2269315238.5677137,
+  "alexandria_bits_hi": 7942603334.986999,
+  "manuscripts_15c": 4999161,
+  "printed_1454_1500": 12589000,
+  "printed_18c": 983874000,
+  "manuscripts_15c_bits_lo": 3861783176730.3496,
+  "manuscripts_15c_bits_hi": 7723566353460.699,
+  "print_1454_1500_bits_lo": 9724829508763.244,
+  "print_1454_1500_bits_hi": 19449659017526.49,
+  "print_18c_bits_lo": 760029145135032.9,
+  "print_18c_bits_hi": 1520058290270065.8,
+  "print_growth_1454_1500_to_18c": 78.15346731273334,
+  "llm": [
+   {
+    "model": "1B",
+    "params": 1000000000.0,
+    "bits_2bpp": 2000000000.0,
+    "bits_3p6bpp": 3600000000.0,
+    "k2_over_genome": 0.32733224222585927,
+    "k36_over_genome": 0.5891980360065466,
+    "k2_over_wiki": 0.024209939028405975,
+    "k36_over_wiki": 0.043577890251130756,
+    "k36_over_brain": 5.850049457512497e-07,
+    "bf16_bits": 16000000000.0
+   },
+   {
+    "model": "7B",
+    "params": 7000000000.0,
+    "bits_2bpp": 14000000000.0,
+    "bits_3p6bpp": 25200000000.0,
+    "k2_over_genome": 2.2913256955810146,
+    "k36_over_genome": 4.124386252045826,
+    "k2_over_wiki": 0.16946957319884184,
+    "k36_over_wiki": 0.3050452317579153,
+    "k36_over_brain": 4.095034620258748e-06,
+    "bf16_bits": 112000000000.0
+   },
+   {
+    "model": "70B",
+    "params": 70000000000.0,
+    "bits_2bpp": 140000000000.0,
+    "bits_3p6bpp": 252000000000.0,
+    "k2_over_genome": 22.913256955810148,
+    "k36_over_genome": 41.243862520458265,
+    "k2_over_wiki": 1.6946957319884184,
+    "k36_over_wiki": 3.050452317579153,
+    "k36_over_brain": 4.095034620258748e-05,
+    "bf16_bits": 1120000000000.0
+   },
+   {
+    "model": "405B",
+    "params": 405000000000.0,
+    "bits_2bpp": 810000000000.0,
+    "bits_3p6bpp": 1458000000000.0,
+    "k2_over_genome": 132.569558101473,
+    "k36_over_genome": 238.62520458265138,
+    "k2_over_wiki": 9.80502530650442,
+    "k36_over_wiki": 17.649045551707957,
+    "k36_over_brain": 0.00023692700302925613,
+    "bf16_bits": 6480000000000.0
+   },
+   {
+    "model": "1T",
+    "params": 1000000000000.0,
+    "bits_2bpp": 2000000000000.0,
+    "bits_3p6bpp": 3600000000000.0,
+    "k2_over_genome": 327.33224222585926,
+    "k36_over_genome": 589.1980360065467,
+    "k2_over_wiki": 24.209939028405977,
+    "k36_over_wiki": 43.57789025113076,
+    "k36_over_brain": 0.0005850049457512497,
+    "bf16_bits": 16000000000000.0
+   }
+  ],
+  "params_to_match_genome_at_2bpp": 3055000000.0,
+  "params_to_match_genome_at_3p6bpp": 1697222222.222222,
+  "params_to_match_wiki_compressed_at_2bpp": 41305349791.53319,
+  "params_to_match_wiki_compressed_at_3p6bpp": 22947416550.851772,
+  "params_to_match_brain_at_2bpp": 3076897063987180.5,
+  "params_to_match_brain_at_3p6bpp": 1709387257770655.8,
+  "params_to_match_stackv2_train_compressed_at_2bpp": 1973662396805.7874,
+  "params_to_match_stackv2_train_compressed_at_3p6bpp": 1096479109336.5485,
+  "params_to_match_fineweb_compressed_at_2bpp": 83111063439283.97,
+  "params_to_match_fineweb_compressed_at_3p6bpp": 46172813021824.43,
+  "params_to_match_hilbert_2007_at_2bpp": 1.16e+21,
+  "params_to_match_hilbert_2007_at_3p6bpp": 6.444444444444445e+20,
+  "fineweb_compressed_bits_per_param_1T": 166.22212687856793,
+  "fineweb_raw_bits_per_param_1T": 536.9444742393364,
+  "allenzhu_knowledge_bits_upper": 14000000000.0,
+  "allenzhu_words": 20500000000.0,
+  "allenzhu_bits_per_word_upper": 0.6829268292682927,
+  "wiki_compressed_over_allenzhu_upper": 5.900764255933312
+ },
+ "inputs": {
+  "genome_bp": 3055000000.0,
+  "constrained_frac": 0.082,
+  "synapses_neocortex": 150000000000000.0,
+  "bits_per_synapse": 4.7,
+  "wiki_dump_bz2_bytes": 26008885529,
+  "stackv2_raw_TB": 67.5,
+  "stackv2_train_TB": 3.0,
+  "dolma_TB": 11.0,
+  "fineweb_tokens": 15000000000000.0,
+  "hilbert_2007_bytes": 2.9e+20,
+  "alexandria_rolls": [
+   200000,
+   700000
+  ],
+  "words_per_book_scenario": [
+   50000,
+   100000
+  ],
+  "bpp": [
+   2.0,
+   3.6
+  ]
+ }
+}
